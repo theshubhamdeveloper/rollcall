@@ -4,7 +4,7 @@
 <h1 align="center">Rollcall</h1>
 <p align="center"><strong>Can I take Monday off and still keep 75% attendance?</strong></p>
 <p align="center">
-  <a href="#try-it">Try it</a> ·
+  <a href="https://github.com/theshubhamdeveloper/rollcall/releases/latest">Download for Android</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="https://github.com/theshubhamdeveloper/rollcall/issues">Report a bug</a> ·
   <a href="LICENSE">MIT license</a>
@@ -36,7 +36,9 @@ Take the Monday below. I’m at **82.3% overall** and can miss nine classes. Sou
 
 ## Try it
 
-Rollcall is an Android developer preview. [Build the ARM64 APK](CONTRIBUTING.md#build-for-android) or preview the app in your browser with [Bun](https://bun.sh).
+Download the [latest ARM64 APK](https://github.com/theshubhamdeveloper/rollcall/releases/latest) and open it on your phone. Android may ask you to allow installs from your browser.
+
+Want to contribute? [Build the ARM64 APK](CONTRIBUTING.md#build-for-android) or preview the app in your browser with [Bun](https://bun.sh).
 
 ```sh
 bun install --frozen-lockfile

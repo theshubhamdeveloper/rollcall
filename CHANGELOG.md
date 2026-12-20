@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
+
+### Android updates
 
 - Check GitHub daily for Android updates. Read the release notes and download a verified ARM64 APK from inside Rollcall. Android asks before installing it.
 
-## 0.1.0 · Developer preview
 
 ### Attendance and days off
 

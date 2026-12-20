@@ -34,14 +34,14 @@ bun run apk
 
 The ARM64 debug APK is under `src-tauri/gen/android/app/build/outputs/apk/`. Use the same signing key for updates. Export a backup before switching keys.
 
-Maintainers can run **Actions → Android APK → Run workflow** manually. It checks the app and builds one ARM64 debug APK, available for three days. Pushes and pull requests don’t trigger builds.
+Maintainers can run **Actions → Android APK → Run workflow** manually. It checks the app and builds one ARM64 debug APK, available for three days. Branch pushes and pull requests don’t trigger builds.
 
 ## Preparing a release
 
-Test reminders, widget actions, backup restoration and upgrades on a phone. Update the versions in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`, check the Android version code and update the changelog. Follow [Tauri’s Android signing guide](https://v2.tauri.app/distribute/sign/android/). Keep a private offline copy of the signing key. Verify the signed APK with `apksigner` and publish it with its SHA-256 checksum under the matching release tag.
+Test reminders, widget actions, backup restoration and upgrades on a phone. Update the versions in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`, check the Android version code and update the changelog. Write short release notes in `.github/release-notes.md`. Merge the changes to `main` before tagging.
 
-### In-app Android updates
+Push a new stable version tag (for example, `git push origin v0.1.1` after creating the tag locally). The **Publish Android release** workflow builds one ARM64 APK, signs it in the restricted `android-release` environment, verifies the signing certificate and creates the release with the APK and SHA-256 checksum. Let the workflow create the GitHub release. Check the asset digest and download link afterward.
 
-Publish a stable GitHub release tagged `vX.Y.Z` with a signed asset named `Rollcall-X.Y.Z-arm64.apk`. The APK version name must match the tag without the `v`, and its version code must increase. Use the same application ID and signing key as the previous release. Check that GitHub lists a SHA-256 digest for the uploaded APK. Put the short, user-facing changes at the top of the release notes.
+Keep the encrypted keystore and its password backed up separately outside GitHub. The environment secrets are `ROLLCALL_KEYSTORE` (base64 PKCS12, alias `rollcall`) and `ROLLCALL_STORE_PASSWORD`. Never replace the key during a version bump.
 
 Before shipping, test an upgrade between two builds signed with the same key. Mark a class, download the update, approve the Android installer and check the mark after reopening. Also try declining the install permission. Never use a debug key for public releases.
