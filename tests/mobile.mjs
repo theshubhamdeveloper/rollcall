@@ -586,6 +586,24 @@ try {
         window.dispatchEvent(new Event("focus"));
       },
     };
+    if (sessionStorage.getItem("updateFixture")) {
+      Object.assign(window.Rollcall, {
+        updateState: () =>
+          JSON.stringify({
+            status: "idle",
+            message: "",
+            release: {
+              tag: "v0.2.0",
+              notes: "New room reminders",
+              apk: "Rollcall-0.2.0-arm64.apk",
+            },
+          }),
+        checkUpdate: () => {},
+        installUpdate: (tag) => {
+          window.installTag = tag;
+        },
+      });
+    }
   });
   await seed(widget);
   await widget.goto("http://127.0.0.1:4176");
@@ -648,6 +666,24 @@ try {
       { timeout: 5000 },
     );
   }
+  await widget.evaluate(() => sessionStorage.setItem("updateFixture", "yes"));
+  await widget.reload();
+  await widget
+    .getByRole("button", { name: "Rollcall v0.2.0 available" })
+    .click();
+  await widget.getByText("New room reminders").waitFor();
+  assert.equal(await widget.evaluate(() => window.installTag), undefined);
+  await widget.getByRole("button", { name: "Download and install" }).click();
+  await widget.waitForFunction(() => window.installTag === "v0.2.0");
+  await widget.keyboard.press("Escape");
+  await widget.getByRole("button", { name: "Later", exact: true }).click();
+  await widget.reload();
+  await widget.getByRole("tab", { name: "Today" }).click();
+  await widget.getByText("80 of 97 attended").waitFor();
+  assert.equal(await widget.getByText("Rollcall v0.2.0 available").count(), 0);
+  await widget.getByRole("tab", { name: "Settings" }).click();
+  await widget.getByRole("button", { name: /Check for updates/ }).click();
+  await widget.getByText("New room reminders").waitFor();
   const history = await browser.newPage({
     viewport: { width: 360, height: 800 },
   });

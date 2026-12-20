@@ -46,3 +46,9 @@ bun run dev
 Start with your attendance totals through yesterday, then add your timetable. Your records stay on your device. No account needed. **Export a backup in Settings before uninstalling or clearing app storage.**
 
 Built with Tauri, Svelte and shadcn-svelte. If your college does attendance differently, [tell me how it works](https://github.com/theshubhamdeveloper/rollcall/issues).
+
+### Android updates
+
+Rollcall checks GitHub daily for stable releases. Tap the update notice to read what changed, then **Download and install**. Android asks for approval and may ask you to allow installs from Rollcall first. You can also check in Settings.
+
+A compatible update keeps your attendance. If you’re switching from a debug build to a release signed with another key, export a backup before uninstalling and restore it after installing the new build.

@@ -67,7 +67,9 @@
     type Mark,
     type Data,
   } from "$lib/model";
-  import { load, save, update, backup, restore } from "$lib/storage";
+  import UpdateNotice from "$lib/UpdateNotice.svelte";
+  let updates = $state<UpdateNotice>();
+  import { load, save, backup, restore } from "$lib/storage";
   import { schedule, syncAndroid, clearWidgetMarks } from "$lib/reminders";
   let incoming = $state<Data | null>(null);
   let now = $state(new Date()),
@@ -464,6 +466,7 @@
   <main class="wrap">
     {#if error}<p role="alert">{error}</p>{/if}
     {#if ready}
+      <UpdateNotice bind:this={updates} />
       <Tabs.Content value="Today">
         <h1 class="sr-only">Today</h1>
         <section class="hero">
@@ -845,7 +848,7 @@
             variant="secondary"
             onclick={async () => {
               msg = "Checking GitHub…";
-              msg = await update();
+              msg = (await updates?.check()) ?? "";
             }}
           >
             Check for updates · v{version}

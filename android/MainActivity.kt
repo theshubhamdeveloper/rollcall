@@ -31,10 +31,23 @@ private const val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLA
 private fun Context.store() = getSharedPreferences("schedule", Context.MODE_PRIVATE)
 
 class MainActivity : TauriActivity() {
+    var pendingUpdate: java.io.File? = null
+
+    override fun onResume() {
+        super.onResume()
+        AppUpdates.resume(this)
+    }
+
+    override fun onDestroy() {
+        AppUpdates.cancelPermission(this)
+        super.onDestroy()
+    }
+
     private var barColor: Int? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        AppUpdates.start(applicationContext)
         val content = findViewById<View>(android.R.id.content)
         // Keep the entire WebView, including scrolling pages and dialogs, inside
         // the system bars. Only pass unused insets (such as the keyboard) on.
@@ -76,6 +89,15 @@ class MainActivity : TauriActivity() {
 }
 
 class Bridge(private val activity: MainActivity) {
+    @JavascriptInterface
+    fun updateState(): String = AppUpdates.state(activity)
+
+    @JavascriptInterface
+    fun checkUpdate() = AppUpdates.check(activity.applicationContext, true)
+
+    @JavascriptInterface
+    fun installUpdate(tag: String) = AppUpdates.install(activity, tag)
+
     @JavascriptInterface
     fun pending(): String = activity.store().getString("marks", "{}") ?: "{}"
 

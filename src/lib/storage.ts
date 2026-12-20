@@ -30,6 +30,10 @@ export function save(raw: string) {
   return queue;
 }
 
+export function flushSaves() {
+  return queue;
+}
+
 export function decode(raw: string): Data {
   const d: Data = JSON.parse(raw);
   delete (d as Data & { demo?: boolean }).demo;

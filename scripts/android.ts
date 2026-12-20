@@ -16,7 +16,12 @@ for (const [folder, file] of Object.entries({
   mkdirSync(root + "/" + folder, { recursive: true });
   copyFileSync("android/" + file, root + "/" + folder + "/" + file);
 }
-for (const file of ["NotificationText.kt", "WeeklySchedule.kt"]) {
+for (const file of [
+  "NotificationText.kt",
+  "WeeklySchedule.kt",
+  "AppUpdates.kt",
+  "ReleasePolicy.kt",
+]) {
   copyFileSync("android/" + file, root + "/java/app/rollcall/student/" + file);
 }
 copyFileSync("android/widget_bg.xml", root + "/res/drawable/widget_bg.xml");
@@ -79,6 +84,21 @@ if (!manifest.includes("android.intent.action.MY_PACKAGE_REPLACED")) {
             <action android:name="android.intent.action.TIME_SET"/>
             <action android:name="android.intent.action.TIMEZONE_CHANGED"/>`,
   );
+}
+if (!manifest.includes('android:name=".UpdateJob"')) {
+  manifest = manifest
+    .replace(
+      "<application",
+      `<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <application`,
+    )
+    .replace(
+      "</application>",
+      `<service android:name=".UpdateJob"
+        android:permission="android.permission.BIND_JOB_SERVICE"
+        android:exported="true"/>
+    </application>`,
+    );
 }
 writeFileSync(path, manifest);
 

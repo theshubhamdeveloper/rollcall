@@ -39,3 +39,9 @@ Maintainers can run **Actions → Android APK → Run workflow** manually. It ch
 ## Preparing a release
 
 Test reminders, widget actions, backup restoration and upgrades on a phone. Update the versions in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`, check the Android version code and update the changelog. Follow [Tauri’s Android signing guide](https://v2.tauri.app/distribute/sign/android/). Keep a private offline copy of the signing key. Verify the signed APK with `apksigner` and publish it with its SHA-256 checksum under the matching release tag.
+
+### In-app Android updates
+
+Publish a stable GitHub release tagged `vX.Y.Z` with a signed asset named `Rollcall-X.Y.Z-arm64.apk`. The APK version name must match the tag without the `v`, and its version code must increase. Use the same application ID and signing key as the previous release. Check that GitHub lists a SHA-256 digest for the uploaded APK. Put the short, user-facing changes at the top of the release notes.
+
+Before shipping, test an upgrade between two builds signed with the same key. Mark a class, download the update, approve the Android installer and check the mark after reopening. Also try declining the install permission. Never use a debug key for public releases.
