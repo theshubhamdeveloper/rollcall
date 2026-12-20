@@ -1,0 +1,34 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/surface" android:src="@drawable/widget_bg" android:scaleType="fitXY"
+        android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no"/>
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:paddingHorizontal="16dp" android:paddingVertical="12dp" android:padding="14dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView android:id="@+id/state" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:text="ROLLCALL" android:textColor="#ff975e" android:letterSpacing="0.09" android:textSize="11sp" android:textStyle="bold"
+                android:maxLines="1" android:ellipsize="end"/>
+            <Chronometer android:id="@+id/countdown" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="14sp" android:textStyle="bold" android:visibility="gone"/>
+        </LinearLayout>
+        <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Your timetable" android:layout_marginTop="3dp" android:textColor="#faf7f5" android:textSize="21sp"
+            android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
+        <TextView android:id="@+id/detail" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textSize="13sp" android:textColor="#aeaeb5" android:maxLines="1" android:ellipsize="end" android:text="Tap to open Rollcall"/>
+        <TextView android:id="@+id/timeline" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:textSize="13sp" android:gravity="center_vertical" android:lineSpacingExtra="3dp" android:maxLines="2" android:ellipsize="end"/>
+        <LinearLayout android:id="@+id/actions" android:layout_width="match_parent" android:layout_height="44dp" android:visibility="gone">
+            <FrameLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginHorizontal="3dp">
+                <ImageView android:id="@+id/present_bg" android:src="@drawable/widget_bg" android:scaleType="fitXY"
+                    android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no"/>
+                <Button android:id="@+id/present" android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:text="Present" android:textAllCaps="false" android:padding="0dp" android:background="?android:attr/selectableItemBackground"/>
+            </FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginHorizontal="3dp">
+                <ImageView android:id="@+id/absent_bg" android:src="@drawable/widget_bg" android:scaleType="fitXY"
+                    android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no"/>
+                <Button android:id="@+id/absent" android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:text="Absent" android:textAllCaps="false" android:padding="0dp" android:background="?android:attr/selectableItemBackground"/>
+            </FrameLayout>
+        </LinearLayout></LinearLayout></FrameLayout>
