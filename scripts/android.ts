@@ -85,6 +85,14 @@ if (!manifest.includes("android.intent.action.MY_PACKAGE_REPLACED")) {
             <action android:name="android.intent.action.TIMEZONE_CHANGED"/>`,
   );
 }
+// Network-constrained jobs require this on Android 14+. Patch existing projects too.
+if (!manifest.includes('android:name="android.permission.ACCESS_NETWORK_STATE"')) {
+  manifest = manifest.replace(
+    "<application",
+    `<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <application`,
+  );
+}
 if (!manifest.includes('android:name=".UpdateJob"')) {
   manifest = manifest
     .replace(

@@ -33,11 +33,16 @@ object AppUpdates {
     @Volatile private var message = ""
 
     fun start(c: Context) {
-        val jobs = c.getSystemService(JobScheduler::class.java)
-        if (jobs.getPendingJob(jobId) == null) {
-            jobs.schedule(JobInfo.Builder(jobId, ComponentName(c, UpdateJob::class.java))
-                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                .setPersisted(true).setPeriodic(86_400_000L).build())
+        // Background checks are optional. Keep the foreground check if Android rejects the job.
+        try {
+            val jobs = c.getSystemService(JobScheduler::class.java)
+            if (jobs != null && jobs.getPendingJob(jobId) == null) {
+                jobs.schedule(JobInfo.Builder(jobId, ComponentName(c, UpdateJob::class.java))
+                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                    .setPersisted(true).setPeriodic(86_400_000L).build())
+            }
+        } catch (error: RuntimeException) {
+            android.util.Log.w("Rollcall", "Could not schedule background update check", error)
         }
         check(c, false)
     }

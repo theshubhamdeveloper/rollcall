@@ -15,6 +15,13 @@ metadata=$("$tools/aapt" dump badging "$input")
 grep -Fq "package: name='app.rollcall.student'" <<<"$metadata"
 grep -Fq "versionName='$version'" <<<"$metadata"
 grep -Eq "^native-code: 'arm64-v8a' *$" <<<"$metadata"
+permissions=$("$tools/aapt" dump permissions "$input")
+for permission in INTERNET ACCESS_NETWORK_STATE RECEIVE_BOOT_COMPLETED; do
+  if ! grep -Fq "uses-permission: name='android.permission.$permission'" <<<"$permissions"; then
+    echo "Missing required update permission: $permission" >&2
+    exit 1
+  fi
+done
 if grep -q '^application-debuggable' <<<"$metadata"; then
   echo "Refusing to sign a debug build" >&2
   exit 1

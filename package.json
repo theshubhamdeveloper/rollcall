@@ -1,6 +1,6 @@
 {
   "name": "rollcall",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Need 75% attendance? Check how many classes you can miss in each subject and which days you can take off.",
   "type": "module",
   "scripts": {

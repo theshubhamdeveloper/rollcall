@@ -1,6 +1,6 @@
 [package]
 name = "rollcall"
-version = "0.1.0"
+version = "0.1.1"
 description = "College attendance and leave planner"
 authors = ["Rollcall contributors"]
 edition = "2024"

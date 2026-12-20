@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Fixed a crash at launch on Android 14 and newer. Rollcall now opens even if Android refuses to schedule background update checks.
+
 ## 0.1.0
 
 ### Android updates
